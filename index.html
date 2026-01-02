@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجمدات المجد</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- القائمة الجانبية -->
+<div class="side-menu-drawer" id="sideMenu">
+    <div class="menu-orange-header">
+        <span class="close-btn" onclick="toggleMenu()">×</span>
+        <h3>مجمدات المجد</h3>
+        <p>نقدم لكم الأفضل</p>
+    </div>
+    <div class="menu-list-container">
+        <p class="list-label">القائمة الرئيسية</p>
+        <ul class="clean-menu-list">
+            <li><a href="#top" onclick="toggleMenu()"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li><a href="#menu" onclick="toggleMenu()"><i class="fas fa-utensils"></i> قائمة الأصناف</a></li>
+            <li><a href="#location" onclick="toggleMenu()"><i class="fas fa-map-marker-alt"></i> موقعنا</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- سلة الطلبات -->
+<div class="cart-drawer" id="cartDrawer">
+    <div class="menu-orange-header">
+        <span class="close-btn" onclick="toggleCart()">×</span>
+        <h3>🛒 سلة الطلبات</h3>
+    </div>
+    <div id="cartItems" class="cart-items-body"></div>
+    <div class="cart-footer">
+        <p class="total">المجموع: <span id="cartTotal">0</span> ₪</p>
+        <button class="whatsapp-send" id="sendBtn" onclick="sendWhatsApp()" disabled>السلة فارغة</button>
+    </div>
+</div>
+
+<!-- الهيدر العلوي -->
+<header class="top-bar">
+    <div class="logo-container">
+        <img src="logo.png" alt="مجمدات المجد" class="main-logo-oval">
+    </div>
+    <div class="cart-menu-group">
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount">0</span>
+        </div>
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    </div>
+</header>
+
+<!-- صورة الكوفر -->
+<section class="hero" id="top"></section>
+
+<!-- قائمة الأصناف -->
+<section id="menu" class="menu">
+    <h2 class="section-title">قائمة الأصناف</h2>
+    <div class="tabs">
+        <button class="tab active" onclick="showCategory('all', this)">🛍️ الكل</button>
+        <button class="tab" onclick="showCategory('meat', this)">🥩 لحوم ومجمدات</button>
+        <button class="tab" onclick="showCategory('veg', this)">🥦 خضار</button>
+        <button class="tab" onclick="showCategory('meals', this)">🍱 وجبات</button>
+        <button class="tab" onclick="showCategory('sandwich', this)">🥪 سندويشات</button>
+        <button class="tab" onclick="showCategory('canned-sauces', this)">🥫 معلبات وصوصات</button>
+        <button class="tab" onclick="showCategory('grocery', this)">🛒 مواد تموينية</button>
+        <button class="tab" onclick="showCategory('spices', this)">🌶️ بهارات</button>
+    </div>
+
+    <!-- مثال على قسم اللحوم -->
+<div class="category" id="meat">
+    <div class="items-grid">
+
+        <!-- اللحوم والدواجن والأسماك والكريسبي/سنيتشل -->
+        <div class="product-card">
+            <div class="img-container"><img src="دبابيس_كريم_حار.jpeg" alt="دبابيس كريم حار"></div>
+            <h4>دبابيس كريم حار</h4>
+            <p class="price">35 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('دبابيس كريم حار', 35, 1)">+</button>
+                <span id="دبابيس كريم حار">0</span>
+                <button onclick="changeQty('دبابيس كريم حار', 35, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="دبابيس_كريم_كلاسيك.jpeg" alt="دبابيس كريم كلاسيك"></div>
+            <h4>دبابيس كريم كلاسيك</h4>
+            <p class="price">35 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('دبابيس كريم كلاسيك', 35, 1)">+</button>
+                <span id="دبابيس كريم كلاسيك">0</span>
+                <button onclick="changeQty('دبابيس كريم كلاسيك', 35, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="دجاج_مجمد.jpeg" alt="دجاج مجمد"></div>
+            <h4>دجاج مجمد</h4>
+            <p class="price">12 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('دجاج مجمد', 12, 1)">+</button>
+                <span id="دجاج مجمد">0</span>
+                <button onclick="changeQty('دجاج مجمد', 12, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="سمك_أرجنتيني(مقطع_روسه).jpeg" alt="سمك أرجنتيني"></div>
+            <h4>سمك أرجنتيني (مقطع روسه)</h4>
+            <p class="price">15 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('سمك أرجنتيني (مقطع روسه)', 15, 1)">+</button>
+                <span id="سمك أرجنتيني (مقطع روسه)">0</span>
+                <button onclick="changeQty('سمك أرجنتيني (مقطع روسه)', 15, -1)">-</button>
+            </div>
+        </div>
+        
+            <div class="product-card">
+            <div class="img-container"><img src="فيليه_مشط_1KG.jpeg" alt="فيليه مشط"></div>
+            <h4>فيليه مشط 1KG</h4>
+            <p class="price">23 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('فيليه مشط 1KG', 15, 1)">+</button>
+                <span id="فيليه مشط 1KG">0</span>
+                <button onclick="changeQty('فيليه مشط 1KG', 15, -1)">-</button>
+            </div>
+        </div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنتشل_أشكال_اسرائيلي.jpeg" alt="شنتسيل أشكال إسرائيلي"></div>
+    <h4>شنتسيل أشكال إسرائيلي</h4>
+    <p class="price">18 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل أشكال إسرائيلي', 18, 1)">+</button>
+        <span id="شنتسيل أشكال إسرائيلي">0</span>
+        <button onclick="changeQty('شنتسيل أشكال إسرائيلي', 18, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنتشل_أشكال_العربي.jpeg" alt="شنتسيل أشكال العربي"></div>
+    <h4>شنتسيل أشكال العربي</h4>
+    <p class="price">12 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل أشكال العربي', 12, 1)">+</button>
+        <span id="شنتسيل أشكال العربي">0</span>
+        <button onclick="changeQty('شنتسيل أشكال العربي', 12, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنتشل_أصابع_حبش.jpeg" alt="شنتسيل أصابع حبش"></div>
+    <h4>شنتسيل أصابع حبش</h4>
+    <p class="price">30 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل أصابع حبش', 30, 1)">+</button>
+        <span id="شنتسيل أصابع حبش">0</span>
+        <button onclick="changeQty('شنتسيل أصابع حبش', 30, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنتشل_الأميرة.jpeg" alt="شنتسيل الأميرة"></div>
+    <h4>شنتسيل الأميرة</h4>
+    <p class="price">12 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل الأميرة', 12, 1)">+</button>
+        <span id="شنتسيل الأميرة">0</span>
+        <button onclick="changeQty('شنتسيل الأميرة', 12, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنتشل_أمريكي.jpeg" alt="شنتسيل أمريكي"></div>
+    <h4>شنتسيل أمريكي</h4>
+    <p class="price">12 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل أمريكي', 12, 1)">+</button>
+        <span id="شنتسيل أمريكي">0</span>
+        <button onclick="changeQty('شنتسيل أمريكي', 12, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="شنتسل_أمريكي_توب_شيف.jpeg" alt="شنتسيل أمريكي توب شيف"></div>
+    <h4>شنتسيل أمريكي توب شيف</h4>
+    <p class="price">16 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل أمريكي توب شيف', 16, 1)">+</button>
+        <span id="شنتسيل أمريكي توب شيف">0</span>
+        <button onclick="changeQty('شنتسيل أمريكي توب شيف', 16, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنتشيل_سمك.jpeg" alt="شنتسيل سمك"></div>
+    <h4>شنتسيل سمك</h4>
+    <p class="price">12 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل سمك', 12, 1)">+</button>
+        <span id="شنتسيل سمك">0</span>
+        <button onclick="changeQty('شنتسيل سمك', 12, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنيتشل_فلسطيني.jpeg" alt="شنتسيل فلسطيني"></div>
+    <h4>شنتسيل فلسطيني</h4>
+    <p class="price">12 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل فلسطيني', 12, 1)">+</button>
+        <span id="شنتسيل فلسطيني">0</span>
+        <button onclick="changeQty('شنتسيل فلسطيني', 12, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنيتشل_كريم_دجاج_حار.jpeg" alt="شنتسيل كريم دجاج حار"></div>
+    <h4>شنتسيل كريم دجاج حار</h4>
+    <p class="price">35 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل كريم دجاج حار', 35, 1)">+</button>
+        <span id="شنتسيل كريم دجاج حار">0</span>
+        <button onclick="changeQty('شنتسيل كريم دجاج حار', 35, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="سنيتشل_كريم_دجاج_كلاسيك.jpeg" alt="شنتسيل كريم دجاج كلاسيك"></div>
+    <h4>شنتسيل كريم دجاج كلاسيك</h4>
+    <p class="price">35 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('شنتسيل كريم دجاج كلاسيك', 35, 1)">+</button>
+        <span id="شنتسيل كريم دجاج كلاسيك">0</span>
+        <button onclick="changeQty('شنتسيل كريم دجاج كلاسيك', 35, -1)">-</button>
+    </div>
+</div>
+        <div class="product-card">
+    <div class="img-container"><img src="بيبروني_سلامي.jpeg" alt="بيبروني سلامي"></div>
+    <h4>بيبروني سلامي</h4>
+    <p class="price">25 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('بيبروني سلامي', 25 , 1)">+</button>
+        <span id="بيبروني سلامي">0</span>
+        <button onclick="changeQty('بيبروني سلامي', 25, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="بيتزا_خضار.jpeg" alt="بيتزا خضار"></div>
+    <h4>بيتزا خضار</h4>
+    <p class="price">25 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('بيتزا خضار', 25, 1)">+</button>
+        <span id="بيتزا خضار">0</span>
+        <button onclick="changeQty('بيتزا خضار', 25, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="بيتزا_كريسبي.jpeg" alt="بيتزا كريسبي"></div>
+    <h4>بيتزا كريسبي</h4>
+    <p class="price">27 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('بيتزا كريسبي', 27, 1)">+</button>
+        <span id="بيتزا كريسبي">0</span>
+        <button onclick="changeQty('بيتزا كريسبي', 27, -1)">-</button>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="img-container"><img src="بيتزا_مارجريتا.jpeg" alt="بيتزا مارجريتا"></div>
+    <h4>بيتزا مارجريتا</h4>
+    <p class="price">25 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('بيتزا مارجريتا', 25, 1)">+</button>
+        <span id="بيتزا مارجريتا">0</span>
+        <button onclick="changeQty('بيتزا مارجريتا', 25, -1)">-</button>
+    </div>
+</div>
+
+
+        
+        <div class="product-card">
+            <div class="img-container"><img src="صدف_حبة_كبيرة_مفتوح.jpeg" alt="صدف حبة كبيرة مفتوح"></div>
+            <h4>صدف حبة كبيرة مفتوح</h4>
+            <p class="price">65 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('صدف حبة كبيرة مفتوح', 65, 1)">+</button>
+                <span id="صدف حبة كبيرة مفتوح">0</span>
+                <button onclick="changeQty('صدف حبة كبيرة مفتوح', 65, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="صدف_مسكر.jpeg" alt="صدف مسكر"></div>
+            <h4>صدف مسكر</h4>
+            <p class="price">50 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('صدف مسكر', 50, 1)">+</button>
+                <span id="صدف مسكر">0</span>
+                <button onclick="changeQty('صدف مسكر', 50, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="فري.jpeg" alt="فري"></div>
+            <h4>فري</h4>
+            <p class="price">25 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('فري', 25, 1)">+</button>
+                <span id="فري">0</span>
+                <button onclick="changeQty('فري', 25, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="فواكه_البحر.jpeg" alt="فواكه البحر"></div>
+            <h4>فواكه البحر</h4>
+            <p class="price">30 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('فواكه البحر', 30, 1)">+</button>
+                <span id="فواكه البحر">0</span>
+                <button onclick="changeQty('فواكه البحر', 30, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="فيليه_سمك_كريم.jpeg" alt="فيليه سمك كريم"></div>
+            <h4>فيليه سمك كريم</h4>
+            <p class="price">25 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('فيليه سمك كريم', 25, 1)">+</button>
+                <span id="فيليه سمك كريم">0</span>
+                <button onclick="changeQty('فيليه سمك كريم', 25, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="كريسبي_كريم_حار.jpeg" alt="كريسبي كريم حار"></div>
+            <h4>كريسبي كريم حار</h4>
+            <p class="price">30 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('كريسبي كريم حار', 30, 1)">+</button>
+                <span id="كريسبي كريم حار">0</span>
+                <button onclick="changeQty('كريسبي كريم حار', 30, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="كريسي_كريم_كلاسيك.jpeg" alt="كريسي كريم كلاسيك"></div>
+            <h4>كريسي كريم كلاسيك</h4>
+            <p class="price">30 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('كريسي كريم كلاسيك', 30, 1)">+</button>
+                <span id="كريسي كريم كلاسيك">0</span>
+                <button onclick="changeQty('كريسي كريم كلاسيك', 30, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="كلماري.jpeg" alt="كلماري"></div>
+            <h4>كلماري</h4>
+            <p class="price">0 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('كلماري', 0, 1)">+</button>
+                <span id="كلماري">0</span>
+                <button onclick="changeQty('كلماري', 0, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="لحمة_ظهر_طبيخ.jpeg" alt="لحمة ظهر طبيخ"></div>
+            <h4>لحمة ظهر طبيخ</h4>
+            <p class="price">37 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('لحمة ظهر طبيخ', 37, 1)">+</button>
+                <span id="لحمة ظهر طبيخ">0</span>
+                <button onclick="changeQty('لحمة ظهر طبيخ', 37, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="لحمة_موزات_طبيخ.jpeg" alt="لحمة موزات طبيخ"></div>
+            <h4>لحمة موزات طبيخ</h4>
+            <p class="price">44 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('لحمة موزات طبيخ', 44, 1)">+</button>
+                <span id="لحمة موزات طبيخ">0</span>
+                <button onclick="changeQty('لحمة موزات طبيخ', 44, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="مرتديلا_1KG.jpeg" alt="مرتديلا 1KG"></div>
+            <h4>مرتديلا 1KG</h4>
+            <p class="price">11 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('مرتديلا 1KG', 11, 1)">+</button>
+                <span id="مرتديلا 1KG">0</span>
+                <button onclick="changeQty('مرتديلا 1KG', 11, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="نقانق_صغير.jpeg" alt="نقانق صغير"></div>
+            <h4>نقانق صغير</h4>
+            <p class="price">6 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('نقانق صغير', 6, 1)">+</button>
+                <span id="نقانق صغير">0</span>
+                <button onclick="changeQty('نقانق صغير', 6, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="1.7KG_مرتديلا_سادة.jpeg" alt="مرتديلا سادة 1.7KG"></div>
+            <h4>مرتديلا سادة 1.7KG</h4>
+            <p class="price">16 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('مرتديلا سادة 1.7KG', 16, 1)">+</button>
+                <span id="مرتديلا سادة 1.7KG">0</span>
+                <button onclick="changeQty('مرتديلا سادة 1.7KG', 16, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="بسطرما_حبش_400g.jpeg" alt="بسطرما حبش 400g"></div>
+            <h4>بسطرما حبش 400g</h4>
+            <p class="price">7 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('بسطرما حبش 400g', 7, 1)">+</button>
+                <span id="بسطرما حبش 400g">0</span>
+                <button onclick="changeQty('بسطرما حبش 400g', 7, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="بسطرما_حبش_800g.jpeg" alt="بسطرما حبش 800g"></div>
+            <h4>بسطرما حبش 800g</h4>
+            <p class="price">14 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('بسطرما حبش 800g', 14, 1)">+</button>
+                <span id="بسطرما حبش 800g">0</span>
+                <button onclick="changeQty('بسطرما حبش 800g', 14, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="بوب_كورن_حار.jpeg" alt="بوب كورن حار"></div>
+            <h4>بوب كورن حار</h4>
+            <p class="price">22 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('بوب كورن حار', 22, 1)">+</button>
+                <span id="بوب كورن حار">0</span>
+                <button onclick="changeQty('بوب كورن حار', 22, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="بوب_كورن_كلاسيك.jpeg" alt="بوب كورن كلاسيك"></div>
+            <h4>بوب كورن كلاسيك</h4>
+            <p class="price">22 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('بوب كورن كلاسيك', 22, 1)">+</button>
+                <span id="بوب كورن كلاسيك">0</span>
+                <button onclick="changeQty('بوب كورن كلاسيك', 22, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="جمبري(16-20)حبة_كبيرة.jpeg" alt="جمبري 16-20 حبة كبيرة"></div>
+            <h4>جمبري (20-16) حبة كبيرة</h4>
+            <p class="price">45 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('جمبري (16-20) حبة كبيرة', 45, 1)">+</button>
+                <span id="جمبري (16-20) حبة كبيرة">0</span>
+                <button onclick="changeQty('جمبري (16-20) حبة كبيرة', 45, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="جمبري(26-30)حبة_وسط.jpeg" alt="جمبري 26-30 حبة وسط"></div>
+            <h4>جمبري (30-26) حبة وسط</h4>
+            <p class="price">80 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('جمبري (26-30) حبة وسط', 80, 1)">+</button>
+                <span id="جمبري (26-30) حبة وسط">0</span>
+                <button onclick="changeQty('جمبري (26-30) حبة وسط', 80, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="جمبري(41-50)حبة_صغيرة.jpeg" alt="جمبري 41-50 حبة صغيرة"></div>
+            <h4>جمبري (50-41) حبة صغيرة</h4>
+            <p class="price">29 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('جمبري (41-50) حبة صغيرة', 29, 1)">+</button>
+                <span id="جمبري (41-50) حبة صغيرة">0</span>
+                <button onclick="changeQty('جمبري (41-50) حبة صغيرة', 29, -1)">-</button>
+            </div>
+        </div>
+
+
+        
+        <!-- منتجات طازجة – اسأل عن السعر -->
+
+
+        <!-- دجاج طازج -->
+        <div class="product-card ask-only">
+            <div class="img-container">
+                <img src="دجاج_طازج.jpg" alt="دجاج طازج">
+            </div>
+            <h4>دجاج طازج</h4>
+            <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20دجاج%20طازج" target="_blank">
+                اسأل عن السعر
+            </a>
+        </div>
+
+        <!-- صدور دجاج طازجة -->
+        <div class="product-card ask-only">
+            <div class="img-container">
+                <img src="صدور_دجاج_طازجة.jpeg" alt="صدور دجاج طازجة">
+            </div>
+            <h4>صدور دجاج طازجة</h4>
+            <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20صدور%20دجاج%20طازجة" target="_blank">
+                اسأل عن السعر
+            </a>
+
+        </div>
+
+        <!-- فخاذ دجاج طازجة -->
+        <div class="product-card ask-only">
+            <div class="img-container">
+                <img src="فخاذ_دجاج_طازجة.jpeg" alt="فخاذ دجاج طازجة">
+            </div>
+            <h4>فخاذ دجاج طازجة</h4>
+            <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20فخاذ%20دجاج%20طازجة" target="_blank">
+                اسأل عن السعر
+            </a>
+
+        </div>
+
+        <!-- دبابيس دجاج طازجة -->
+        <div class="product-card ask-only">
+            <div class="img-container">
+                <img src="دبابيس_دجاج_طازجة.jpeg" alt="دبابيس دجاج طازجة">
+            </div>
+            <h4>دبابيس دجاج طازجة</h4>
+            <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20دبابيس%20دجاج%20طازجة" target="_blank">
+                اسأل عن السعر
+            </a>
+
+        </div>
+
+        <!-- شاورما -->
+        <div class="product-card ask-only">
+            <div class="img-container">
+                <img src="شاورما.jpeg" alt="شاورما">
+            </div>
+            <h4>شاورما</h4>
+            <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20شاورما" target="_blank">
+                اسأل عن السعر
+            </a>
+
+        </div>
+
+        <!-- أجنحة دجاج طازجة -->
+        <div class="product-card ask-only">
+            <div class="img-container">
+                <img src="أجنحة_دجاج_طازجة.jpeg" alt="أجنحة دجاج طازجة">
+            </div>
+            <h4>أجنحة دجاج طازجة</h4>
+            <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20أجنحة%20دجاج%20طازجة" target="_blank">
+                اسأل عن السعر
+            </a>
+        </div>
+
+        <!-- أجنحة متبلة -->
+        <div class="product-card ask-only">
+            <div class="img-container">
+                <img src="أجنحة_متبلة.jpeg" alt="أجنحة متبلة">
+            </div>
+            <h4>أجنحة متبلة</h4>
+            <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20أجنحة%20متبلة" target="_blank">
+                اسأل عن السعر
+            </a>
+             
+        </div>
+
+    </div>
+</div>
+
+<!-- قسم الخضار -->
+<div class="category" id="veg">
+  <div class="items-grid">
+
+          <div class="product-card">
+        <div class="img-container"><img src="بطاطا_اسرائيلي.jpeg" alt="بطاطا اسرائيلي"></div>
+        <h4>بطاطا</h4>
+        <p class="price">12 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('بطاطا', 12, 1)">+</button>
+            <span id="بطاطا">0</span>
+            <button onclick="changeQty('بطاطا', 12, -1)">-</button>
+        </div>
+    </div>
+      
+    <div class="product-card">
+        <div class="img-container"><img src="ذرة.jpeg" alt="ذرة"></div>
+        <h4>ذرة</h4>
+        <p class="price">7 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('ذرة', 7, 1)">+</button>
+            <span id="ذرة">0</span>
+            <button onclick="changeQty('ذرة', 7, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="بازيلاء.jpeg" alt="بازيلاء"></div>
+        <h4>بازيلاء</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('بازيلاء', 5, 1)">+</button>
+            <span id="بازيلاء">0</span>
+            <button onclick="changeQty('بازيلاء', 5, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="بامية.jpeg" alt="بامية"></div>
+        <h4>بامية</h4>
+        <p class="price">8 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('بامية', 8, 1)">+</button>
+            <span id="بامية">0</span>
+            <button onclick="changeQty('بامية', 8, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="بازيلا_وجزر.jpeg" alt="بازيلا وجزر"></div>
+        <h4>بازيلا وجزر</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('بازيلا وجزر', 5, 1)">+</button>
+            <span id="بازيلا وجزر">0</span>
+            <button onclick="changeQty('بازيلا وجزر', 5, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="خضار_مشكل.jpeg" alt="خضار مشكل"></div>
+        <h4>خضار مشكل</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('خضار مشكل', 5, 1)">+</button>
+            <span id="خضار مشكل">0</span>
+            <button onclick="changeQty('خضار مشكل', 5, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="جزر.jpeg" alt="جزر"></div>
+        <h4>جزر</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('جزر', 5, 1)">+</button>
+            <span id="جزر">0</span>
+            <button onclick="changeQty('جزر', 5, -1)">-</button>
+        </div>
+    </div>
+
+          <div class="product-card">
+        <div class="img-container"><img src="ملوخية.jpeg" alt="ملوخية"></div>
+        <h4>ملوخية</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('ملوخية', 5, 1)">+</button>
+            <span id="ملوخية">0</span>
+            <button onclick="changeQty('ملوخية', 5, -1)">-</button>
+        </div>
+    </div>
+
+    <!-- فاصوليا -->
+    <div class="product-card">
+        <div class="img-container"><img src="فاصوليا_خضراء.jpeg" alt="فاصوليا"></div>
+        <h4>فاصوليا خضراء</h4>
+        <p class="price">7 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('فاصوليا خضراء', 7, 1)">+</button>
+            <span id="فاصوليا خضراء">0</span>
+            <button onclick="changeQty('فاصوليا خضراء', 7, -1)">-</button>
+        </div>
+    </div>
+ </div>
+</div>
+      <!-- قسم مواد تموينية -->
+<div class="category" id="grocery">
+
+    <div class="items-grid">
+
+        <div class="product-card">
+            <div class="img-container"><img src="جميدكو.jpeg" alt="جميدكو"></div>
+            <h4>جميدكو</h4>
+            <p class="price">14 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('جميدكو', 14, 1)">+</button>
+                <span id="جميدكو">0</span>
+                <button onclick="changeQty('جميدكو', 14, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="خل_أبيض.jpeg" alt="خل أبيض"></div>
+            <h4>خل أبيض</h4>
+            <p class="price">10 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('خل أبيض', 10, 1)">+</button>
+                <span id="خل أبيض">0</span>
+                <button onclick="changeQty('خل أبيض', 10, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="زيت_دوار_الشمس.jpeg" alt="زيت دوار الشمس"></div>
+            <h4>زيت دوار الشمس</h4>
+            <p class="price">32 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('زيت دوار الشمس', 32, 1)">+</button>
+                <span id="زيت دوار الشمس">0</span>
+                <button onclick="changeQty('زيت دوار الشمس', 32, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="شعيرية.jpeg" alt="شعيرية"></div>
+            <h4>شعيرية</h4>
+            <p class="price">3 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('شعيرية', 3, 1)">+</button>
+                <span id="شعيرية">0</span>
+                <button onclick="changeQty('شعيرية', 3, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="طحينة_كيلو.jpeg" alt="طحينة كيلو"></div>
+            <h4>طحينة كيلو</h4>
+            <p class="price">20 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('طحينة كيلو', 20, 1)">+</button>
+                <span id="طحينة كيلو">0</span>
+                <button onclick="changeQty('طحينة كيلو', 20, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="طحينة_نص_كيلو.jpeg" alt="طحينة نص كيلو"></div>
+            <h4>طحينة نص كيلو</h4>
+            <p class="price">10 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('طحينة نص كيلو', 10, 1)">+</button>
+                <span id="طحينة نص كيلو">0</span>
+                <button onclick="changeQty('طحينة نص كيلو', 10, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="ماجي.jpeg" alt="ماجي"></div>
+            <h4>ماجي</h4>
+            <p class="price">13 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('ماجي', 13, 1)">+</button>
+                <span id="ماجي">0</span>
+                <button onclick="changeQty('ماجي', 13, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="أرز_البستان_1KG.jpeg" alt="أرز البستان 1KG"></div>
+            <h4>أرز البستان 1KG</h4>
+            <p class="price">8 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('أرز البستان 1KG', 8, 1)">+</button>
+                <span id="أرز البستان 1KG">0</span>
+                <button onclick="changeQty('أرز البستان 1KG', 8, -1)">-</button>
+            </div>
+        </div>
+
+<div class="product-card">
+    <div class="img-container">
+        <img src="أرز_مهراني_خمسة_كيلو.jpeg" alt="أرز مهراني 5 كيلو">
+    </div>
+    <h4>أرز مهراني 5 كيلو</h4>
+    <p class="price">30 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('أرز مهراني 5 كيلو', 30, 1)">+</button>
+        <span id="أرز مهراني 5 كيلو">0</span>
+        <button onclick="changeQty('أرز مهراني 5 كيلو', 30, -1)">-</button>
+    </div>
+</div>
+
+        <div class="product-card">
+    <div class="img-container">
+        <img src="أرز_الضيافة_خمسة_كيلو.jpeg" alt="أرز الضيافة 5 كيلو">
+    </div>
+    <h4>أرز الضيافة 5 كيلو</h4>
+    <p class="price">27 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('أرز الضيافة 5 كيلو', 27, 1)">+</button>
+        <span id="أرز الضيافة 5 كيلو">0</span>
+        <button onclick="changeQty('أرز الضيافة 5 كيلو', 27, -1)">-</button>
+    </div>
+</div>
+
+        <div class="product-card">
+    <div class="img-container">
+        <img src="أرز_مصلح_خمسة_كيلو.jpeg" alt="أرز مصلح 5 كيلو">
+    </div>
+    <h4>أرز مصلح 5 كيلو</h4>
+    <p class="price">29 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('أرز مصلح 5 كيلو', 29, 1)">+</button>
+        <span id="أرز مصلح 5 كيلو">0</span>
+        <button onclick="changeQty('أرز مصلح 5 كيلو', 29, -1)">-</button>
+    </div>
+</div>
+
+        <div class="product-card">
+    <div class="img-container">
+        <img src="أرز_صنوايت_خمسة_كيلو_حبة_قصيرة.jpeg" alt="أرز صنوايت 5 كيلو حبة قصيرة">
+    </div>
+    <h4>أرز صنوايت 5 كيلو (حبة قصيرة)</h4>
+    <p class="price">0 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('أرز صنوايت 5 كيلو', 0, 1)">+</button>
+        <span id="أرز صنوايت 5 كيلو">0</span>
+        <button onclick="changeQty('أرز صنوايت 5 كيلو', 0, -1)">-</button>
+    </div>
+</div>
+
+
+        
+
+    </div>
+</div>
+
+      <!-- قسم الوجبات -->
+<div class="category" id="meals">
+  <div class="items-grid">
+
+    <div class="product-card">
+      <div class="img-container">
+        <img src="صينية_أجنحة.jpeg" alt="صينية أجنحة">
+      </div>
+      <h4>صينية أجنحة</h4>
+      <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20صينية%20أجنحة" target="_blank">
+        اسأل عن السعر
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="img-container">
+        <img src="صينية_أجنحة_بالبندورة.jpeg" alt="صينية أجنحة بالبندورة">
+      </div>
+      <h4>صينية أجنحة بالبندورة</h4>
+      <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20صينية%20أجنحة%20بالبندورة" target="_blank">
+        اسأل عن السعر
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="img-container">
+        <img src="كرسبي_مقلي.jpeg" alt="كرسبي مقلي">
+      </div>
+      <h4>كرسبي مقلي</h4>
+      <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20كرسبي%20مقلي" target="_blank">
+        اسأل عن السعر
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="img-container">
+        <img src="أجنحة_مقلية.jpeg" alt="أجنحة مقلية">
+      </div>
+      <h4>أجنحة مقلية</h4>
+      <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20أجنحة%20مقلية" target="_blank">
+        اسأل عن السعر
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="img-container">
+        <img src="بطاطا_مقلية.jpeg" alt="بطاطا مقلية">
+      </div>
+      <h4>بطاطا مقلية</h4>
+      <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20بطاطا%20مقلية" target="_blank">
+        اسأل عن السعر
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="img-container">
+        <img src="حبش_مقلي.jpeg" alt="حبش مقلي">
+      </div>
+      <h4>حبش مقلي</h4>
+      <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20حبش%20مقلي" target="_blank">
+        اسأل عن السعر
+      </a>
+    </div>
+
+    <div class="product-card">
+      <div class="img-container">
+        <img src="دبابيس_مقلية.jpeg" alt="دبابيس مقلية">
+      </div>
+      <h4>دبابيس مقلية</h4>
+      <a class="ask-price" href="https://wa.me/970566706688?text=بدي%20أسأل%20عن%20سعر%20دبابيس%20مقلية" target="_blank">
+        اسأل عن السعر
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+      <!-- قسم الساندويشات -->
+<div class="category" id="sandwich">
+  <div class="items-grid">
+
+    <div class="product-card">
+        <div class="img-container"><img src="ساندويش_مرتديلا.jpeg" alt="ساندويش مرتديلا"></div>
+        <h4>ساندويش مرتديلا</h4>
+        <p class="price">3 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('ساندويش مرتديلا', 3, 1)">+</button>
+            <span id="ساندويش مرتديلا">0</span>
+            <button onclick="changeQty('ساندويش مرتديلا', 3, -1)">-</button>
+        </div>
+    </div>
+
+    
+    <div class="product-card">
+        <div class="img-container"><img src="ساندويش_نقانق.jpg" alt="ساندويش نقانق"></div>
+        <h4>ساندويش نقانق</h4>
+        <p class="price">7 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('ساندويش نقانق', 7, 1)">+</button>
+            <span id="ساندويش نقانق">0</span>
+            <button onclick="changeQty('ساندويش نقانق', 7, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+    <div class="img-container"><img src="سانويش_دجاج.jpeg" alt="ساندويش دجاج"></div>
+    <h4>ساندويش مسحب دجاج</h4>
+    <p class="price">15 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('ساندويش مسحب دجاج', 15, 1)">+</button>
+        <span id="ساندويش مسحب دجاج">0</span>
+        <button onclick="changeQty('ساندويش مسحب دجاج', 15, -1)">-</button>
+    </div>
+</div>
+
+    
+    <div class="product-card">
+        <div class="img-container"><img src="ساندويش_شاورما_عالصاج.jpg" alt="ساندويش شاورما عالصاج"></div>
+        <h4>ساندويش شاورما عالصاج</h4>
+        <p class="price">15 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('ساندويش شاورما عالصاج', 15, 1)">+</button>
+            <span id="ساندويش شاورما عالصاج">0</span>
+            <button onclick="changeQty('ساندويش شاورما عالصاج', 15, -1)">-</button>
+        </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="img-container"><img src="ساندويش_كرسبي.jpg" alt="ساندويش كرسبي"></div>
+        <h4>ساندويش كرسبي</h4>
+        <p class="price">20 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('ساندويش كرسبي', 20, 1)">+</button>
+            <span id="ساندويش كرسبي">0</span>
+            <button onclick="changeQty('ساندويش كرسبي', 20, -1)">-</button>
+        </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="img-container"><img src="برغر.jpg" alt="برغر"></div>
+        <h4>برغر لحمة</h4>
+        <p class="price">25 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('برغر لحمة', 25, 1)">+</button>
+            <span id="برغر لحمة">0</span>
+            <button onclick="changeQty('برغر لحمة', 25, -1)">-</button>
+        </div>
+    </div>
+    
+<div class="product-card">
+    <div class="img-container"><img src="برغر_دجاج.jpg" alt="برغر دجاج"></div>
+    <h4>برغر دجاج</h4>
+    <p class="price">20 ₪</p>
+    <div class="qty-control">
+        <button onclick="changeQty('برغر دجاج', 20, 1)">+</button>
+        <span id="برغر دجاج">0</span>
+        <button onclick="changeQty('برغر دجاج', 20, -1)">-</button>
+    </div>
+</div>
+
+
+        <div class="product-card">
+        <div class="img-container"><img src="عرايس.jpg" alt="عرايس"></div>
+        <h4>عرايس</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('عرايس', 25, 1)">+</button>
+            <span id="عرايس">0</span>
+            <button onclick="changeQty('عرايس', 25, -1)">-</button>
+        </div>
+    </div>
+      
+  </div>
+</div>
+
+      <!-- قسم معلبات وصوصات -->
+<div class="category" id="canned-sauces">
+  <div class="items-grid">
+
+    <div class="product-card">
+        <div class="img-container"><img src="دبس_رمان.jpeg" alt="دبس رمان"></div>
+        <h4>دبس رمان</h4>
+        <p class="price">9 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('دبس رمان', 9, 1)">+</button>
+            <span id="دبس رمان">0</span>
+            <button onclick="changeQty('دبس رمان', 9, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="دبس_فليفلة.jpeg" alt="دبس فليفلة"></div>
+        <h4>دبس فليفلة</h4>
+        <p class="price">15 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('دبس فليفلة', 15, 1)">+</button>
+            <span id="دبس فليفلة">0</span>
+            <button onclick="changeQty('دبس فليفلة', 15, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="رب_بندورة.jpeg" alt="رب بندورة"></div>
+        <h4>رب بندورة</h4>
+        <p class="price">7 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('رب بندورة', 7, 1)">+</button>
+            <span id="رب بندورة">0</span>
+            <button onclick="changeQty('رب بندورة', 7, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="زيتون_أخضر_منزوع_النوى.jpeg" alt="زيتون أخضر منزوع النوى"></div>
+        <h4>زيتون أخضر منزوع النوى</h4>
+        <p class="price">7 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('زيتون أخضر منزوع النوى', 7, 1)">+</button>
+            <span id="زيتون أخضر منزوع النوى">0</span>
+            <button onclick="changeQty('زيتون أخضر منزوع النوى', 7, -1)">-</button>
+        </div>
+    </div>
+      <div class="product-card">
+            <div class="img-container"><img src="سنيورة_كبير.jpeg" alt="سنيورة كبير"></div>
+            <h4>سنيورة كبير</h4>
+            <p class="price">16 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('سنيورة كبير', 16, 1)">+</button>
+                <span id="سنيورة كبير">0</span>
+                <button onclick="changeQty('سنيورة كبير', 16, -1)">-</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="img-container"><img src="سنيورة-صغير.jpeg" alt="سنيورة صغير"></div>
+            <h4>سنيورة صغير</h4>
+            <p class="price">6 ₪</p>
+            <div class="qty-control">
+                <button onclick="changeQty('سنيورة صغير', 6, 1)">+</button>
+                <span id="سنيورة صغير">0</span>
+                <button onclick="changeQty('سنيورة صغير', 6, -1)">-</button>
+            </div>
+        </div>
+
+
+    <div class="product-card">
+        <div class="img-container"><img src="سويت_تشيلي.jpeg" alt="سويت تشيلي"></div>
+        <h4>سويت تشيلي</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('سويت تشيلي', 10, 1)">+</button>
+            <span id="سويت تشيلي">0</span>
+            <button onclick="changeQty('سويت تشيلي', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="سويت_تشيلي_صوص.jpeg" alt="سويت تشيلي صوص"></div>
+        <h4>سويت تشيلي صوص</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('سويت تشيلي صوص', 10, 1)">+</button>
+            <span id="سويت تشيلي صوص">0</span>
+            <button onclick="changeQty('سويت تشيلي صوص', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="شطة_يمنية.jpeg" alt="شطة يمنية"></div>
+        <h4>شطة يمنية</h4>
+        <p class="price">6 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('شطة يمنية', 6, 1)">+</button>
+            <span id="شطة يمنية">0</span>
+            <button onclick="changeQty('شطة يمنية', 6, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="شيدر_صوص.jpeg" alt="شيدر صوص"></div>
+        <h4>شيدر صوص</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('شيدر صوص', 10, 1)">+</button>
+            <span id="شيدر صوص">0</span>
+            <button onclick="changeQty('شيدر صوص', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="صلصة_الفلفل_الحار.jpeg" alt="صلصة الفلفل الحار"></div>
+        <h4>صلصة الفلفل الحار</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('صلصة الفلفل الحار', 10, 1)">+</button>
+            <span id="صلصة الفلفل الحار">0</span>
+            <button onclick="changeQty('صلصة الفلفل الحار', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="صوص_الدجاج.jpeg" alt="صوص الدجاج"></div>
+        <h4>صوص الدجاج</h4>
+        <p class="price">15 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('صوص الدجاج', 15, 1)">+</button>
+            <span id="صوص الدجاج">0</span>
+            <button onclick="changeQty('صوص الدجاج', 15, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="صويا_صوص.jpeg" alt="صويا صوص"></div>
+        <h4>صويا صوص</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('صويا صوص', 10, 1)">+</button>
+            <span id="صويا صوص">0</span>
+            <button onclick="changeQty('صويا صوص', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="عمبة.jpeg" alt="عمبة"></div>
+        <h4>عمبة</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('عمبة', 10, 1)">+</button>
+            <span id="عمبة">0</span>
+            <button onclick="changeQty('عمبة', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="كاتشب.jpeg" alt="كاتشب"></div>
+        <h4>كاتشب</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('كاتشب', 5, 1)">+</button>
+            <span id="كاتشب">0</span>
+            <button onclick="changeQty('كاتشب', 5, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="كاتشب_نايس.jpeg" alt="كاتشب نايس"></div>
+        <h4>كاتشب نايس</h4>
+        <p class="price">9 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('كاتشب نايس', 9, 1)">+</button>
+            <span id="كاتشب نايس">0</span>
+            <button onclick="changeQty('كاتشب نايس', 9, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="مايونيز.jpeg" alt="مايونيز"></div>
+        <h4>مايونيز</h4>
+        <p class="price">12 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('مايونيز', 12, 1)">+</button>
+            <span id="مايونيز">0</span>
+            <button onclick="changeQty('مايونيز', 12, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="مايونيز_أصلي.jpeg" alt="مايونيز أصلي"></div>
+        <h4>مايونيز أصلي</h4>
+        <p class="price">0 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('مايونيز أصلي', 0, 1)">+</button>
+            <span id="مايونيز أصلي">0</span>
+            <button onclick="changeQty('مايونيز أصلي', 0, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="مايونيز_حار.jpeg" alt="مايونيز حار"></div>
+        <h4>مايونيز حار</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('مايونيز حار', 10, 1)">+</button>
+            <span id="مايونيز حار">0</span>
+            <button onclick="changeQty('مايونيز حار', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="مثومة_أصلية.jpeg" alt="مثومة أصلية"></div>
+        <h4>مثومة أصلية</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('مثومة أصلية', 10, 1)">+</button>
+            <span id="مثومة أصلية">0</span>
+            <button onclick="changeQty('مثومة أصلية', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="مثومة_حار.jpeg" alt="مثومة حار"></div>
+        <h4>مثومة حار</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('مثومة حار', 10, 1)">+</button>
+            <span id="مثومة حار">0</span>
+            <button onclick="changeQty('مثومة حار', 10, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="مخلل_باذنجان.jpeg" alt="مخلل باذنجان"></div>
+        <h4>مخلل باذنجان</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('مخلل باذنجان', 5, 1)">+</button>
+            <span id="مخلل باذنجان">0</span>
+            <button onclick="changeQty('مخلل باذنجان', 5, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="مخلل_خيار.jpeg" alt="مخلل خيار"></div>
+        <h4>مخلل خيار</h4>
+        <p class="price">7 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('مخلل خيار', 7, 1)">+</button>
+            <span id="مخلل خيار">0</span>
+            <button onclick="changeQty('مخلل خيار', 7, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="مخلل_فلفل_حار.jpeg" alt="مخلل فلفل حار"></div>
+        <h4>مخلل فلفل حار</h4>
+        <p class="price">5 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('مخلل فلفل حار', 5, 1)">+</button>
+            <span id="مخلل فلفل حار">0</span>
+            <button onclick="changeQty('مخلل فلفل حار', 5, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="باربيكيو.jpeg" alt="باربيكيو"></div>
+        <h4>باربيكيو</h4>
+        <p class="price">12 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('باربيكيو', 12, 1)">+</button>
+            <span id="باربيكيو">0</span>
+            <button onclick="changeQty('باربيكيو', 12, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="تاستي_برجر.jpeg" alt="تاستي برجر"></div>
+        <h4>تاستي برجر</h4>
+        <p class="price">12 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('تاستي برجر', 12, 1)">+</button>
+            <span id="تاستي برجر">0</span>
+            <button onclick="changeQty('تاستي برجر', 12, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="تاكس_صوص.jpeg" alt="تاكس صوص"></div>
+        <h4>تاكس صوص</h4>
+        <p class="price">12 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('تاكس صوص', 12, 1)">+</button>
+            <span id="تاكس صوص">0</span>
+            <button onclick="changeQty('تاكس صوص', 12, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="تتبيلة_دجاج_الدعمة.jpeg" alt="تتبيلة دجاج الدعمة"></div>
+        <h4>تتبيلة دجاج الدعمة</h4>
+        <p class="price">15 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('تتبيلة دجاج الدعمة', 15, 1)">+</button>
+            <span id="تتبيلة دجاج الدعمة">0</span>
+            <button onclick="changeQty('تتبيلة دجاج الدعمة', 15, -1)">-</button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="img-container"><img src="خردل.jpeg" alt="خردل"></div>
+        <h4>خردل</h4>
+        <p class="price">10 ₪</p>
+        <div class="qty-control">
+            <button onclick="changeQty('خردل', 10, 1)">+</button>
+            <span id="خردل">0</span>
+            <button onclick="changeQty('خردل', 10, -1)">-</button>
+        </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- قسم البهارات -->
+<div class="category" id="spices">
+    <div class="spices-list">
+
+        <div class="spice-item">
+            <span class="spice-name">
+                متوفر جميع أنواع البهارات
+            </span>
+
+            <a class="ask-price"
+               href="https://wa.me/970566706688"
+               target="_blank">
+                اسأل عن نوع البهار والكمية والسعر
+            </a>
+        </div>
+
+    </div>
+</div>
+
+
+    </div>
+</div>
+
+</section>
+
+<!-- موقعنا -->
+<div class="location-card-container" id="location">
+    <div class="address-card">
+        <div class="card-icon-box"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="card-content">
+            <h4 class="card-title">العنوان</h4>
+            <p class="card-text">جماعين – الشارع الرئيسي – مقابل كازية الجماعيني للمحروقات – بجانب سوبر ماركت الرنتيسي</p>
+            <a href="https://maps.apple.com/?ll=32.137551,35.220417" target="_blank" class="maps-link">افتح في الخريطة ←</a>
+        </div>
+    </div>
+</div>
+
+<!-- تذييل الصفحة -->
+<footer class="address-box">
+    <div class="footer-brand">
+        <img src="logo.png" alt="اللوجو" class="footer-logo">
+        <h3>مجمدات المجد</h3>
+        <p>نقدم لكم أفضل أنواع المجمدات</p>
+    </div>
+    <div class="social-section">
+        <p class="follow-us">تابعنا</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/share/17kVSba7L2/" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/970566706688" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
